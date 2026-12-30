@@ -21,8 +21,8 @@
 <details open>
 <summary><b>查看更多出图示例与本地选图画廊界面</b></summary>
 
-| 相关性矩阵热图（自动统计与配色） | 分组散点统计 + 边际密度分布图 |
-| :---: | :---: |
+| 相关性矩阵热图（自动统计与配色）                                               | 分组散点统计 + 边际密度分布图                                                        |
+|:------------------------------------------------------------------------------:|:------------------------------------------------------------------------------------:|
 | <img src="assets/showcase_heatmap.jpg" width="100%" alt="Spearman 相关性热图"> | <img src="assets/showcase_distribution.jpg" width="100%" alt="分组散点与边际密度图"> |
 
 <p align="center">
@@ -44,11 +44,14 @@
 ## 一、核心定位、适用门槛与边界清单
 
 ### 1.1 两类科研数据的合理分工
+
 - **常规湿实验 / 临床 / 毒理 / 流行病学小表（一站式全流程）**：直接传入原始 `.xlsx` / `.csv`，由 `sciplot-flow-skill` 一站式完成“零代码体检 → 脏数据清洗 → 统计检验 → 逛图库挑风格 → 多图型独立出图 → 核查归档”。
 - **复杂单细胞 / 多组学大数据（下游发表级重绘与多面板排版引擎）**：单细胞（Seurat v5 / Scanpy）、Bulk RNA-seq、非靶向代谢组等涉及上游质控、去双细胞、批次整合与生物学人工注释，**请先在专业生信管线中完成上游分析**，再把成品 `.rds` / `.RData` / `.h5ad` 或导出的轻量化表格交给 `sciplot-flow-skill`，复刻顶刊级单图或多面板主图。
 
 ### 1.2 适用门槛（请先看这里）
+
 本工具**不是零基础“点击即出图”的黑盒软件**，而是面向科研人员的**可复现代码级作图工作流**——投稿或遇审稿人核查时，你需要能读懂并独立复跑最终生成的 Python / R 脚本。使用前请具备以下基础：
+
 - 熟悉基础终端命令，能够自行安装 **Miniconda（Python）**（及按需安装 **R / RStudio**）；
 - 已安装 **Git** 与支持 Skills 的 AI Agent 客户端（首选 **DeepSeek Harness (`dsh`)**，亦兼容 Claude Code / Codex）。
 
@@ -56,16 +59,16 @@
 
 ### 1.3 支持的数据类型与边界清单
 
-| 适用梯队 | 数据 / 组学类型 | 自动体检与专项支持内容 | 典型输出图型 |
-| :--- | :--- | :--- | :--- |
-| **原生一等支持** | **常规湿实验 / 临床基线 / 毒理 / 流病表** | `.xlsx/.csv/.tsv`：编码兼容、SHA-256、全 0 列与脏字符（`<0.01`/未检出）、Shapiro-Wilk 正态性、离群点与高相关混杂预警 | 箱线/小提琴叠加散点、趋势折线、相关性聚类热图、偏相关散点 |
-| | **Bulk RNA-seq & 单细胞转录组** | DEG 表、GO/KEGG/GSEA 表、表达矩阵、`.h5ad` 零内存读取、**Seurat v5/v4 `.rds`/`.RData`/`.rda`**（检测 `Assay5` 未合并 `Layers` 提醒 `JoinLayers()`）、**轻量化导出套装 (`exported_scrna_bundle`)** | 混合栅格化火山图与多联 UMAP、Top-N 表达热图、通路气泡图、亚群比例图、Marker 点图 |
-| | **代谢组学 / 脂质组学** | 自动识别 `VIP` / `FC` / `log2FC` / `m/z` / `RT`、检测 `QC` 混样列及零值/缺失率（80% 规则提示） | PCA/OPLS-DA 得分图（含 QC）、VIP 棒棒糖图、火山图、热图、通路 Impact 气泡图 |
-| | **蛋白质组学 / 修饰组学** | 自动筛查并预警 `REV__` / `CON__` 反库与常见污染条目及缺失率 | 火山图、聚类热图、PCA、关键蛋白箱线图 |
-| | **微生物组 / 宏基因组** | OTU/ASV/物种表、`phyloseq` `.rds`/`.RData`：稀疏度与相对丰度/计数尺度识别 | Top 10 菌属相对丰度堆叠图、Alpha 多样性箱线图、PCoA/NMDS |
-| | **临床生存 / 回归森林 / ML 评测** | 生存表（Time+Event）、Cox/Logistic 汇总表（HR/OR+95% CI）、AUROC/F1/SHAP 表 | Kaplan-Meier 生存曲线（含 Risk Table）、对数坐标森林图、ROC/PR 曲线、混淆矩阵 |
-| **下游汇总表适用** | **表观组 / 空间转录组 / 网络 / MD 轨迹** | 差异峰/DMP 汇总表、CellChat/WGCNA 矩阵、分子动力学 RMSD/RMSF/Rg 曲线表 | 下游统计/热图/折线图（轨道峰图交 IGV，超大网络交 Cytoscape） |
-| **明确不适用** | **原始测序/质谱二进制、3D 结构、原始显微图像** | `.fastq`、`.bam`、`.vcf`、`.raw`、`.mzML`、`.pdb`、`.xtc`、`.czi`/`.nd2` | 请使用专用上游或渲染软件（PyMOL、VMD、Fiji、MS-DIAL 等） |
+| 适用梯队           | 数据 / 组学类型                                | 自动体检与专项支持内容                                                                                                                                                                            | 典型输出图型                                                                     |
+|:------------------ |:---------------------------------------------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |:-------------------------------------------------------------------------------- |
+| **原生一等支持**   | **常规湿实验 / 临床基线 / 毒理 / 流病表**      | `.xlsx/.csv/.tsv`：编码兼容、SHA-256、全 0 列与脏字符（`<0.01`/未检出）、Shapiro-Wilk 正态性、离群点与高相关混杂预警                                                                              | 箱线/小提琴叠加散点、趋势折线、相关性聚类热图、偏相关散点                        |
+|                    | **Bulk RNA-seq & 单细胞转录组**                | DEG 表、GO/KEGG/GSEA 表、表达矩阵、`.h5ad` 零内存读取、**Seurat v5/v4 `.rds`/`.RData`/`.rda`**（检测 `Assay5` 未合并 `Layers` 提醒 `JoinLayers()`）、**轻量化导出套装 (`exported_scrna_bundle`)** | 混合栅格化火山图与多联 UMAP、Top-N 表达热图、通路气泡图、亚群比例图、Marker 点图 |
+|                    | **代谢组学 / 脂质组学**                        | 自动识别 `VIP` / `FC` / `log2FC` / `m/z` / `RT`、检测 `QC` 混样列及零值/缺失率（80% 规则提示）                                                                                                    | PCA/OPLS-DA 得分图（含 QC）、VIP 棒棒糖图、火山图、热图、通路 Impact 气泡图      |
+|                    | **蛋白质组学 / 修饰组学**                      | 自动筛查并预警 `REV__` / `CON__` 反库与常见污染条目及缺失率                                                                                                                                       | 火山图、聚类热图、PCA、关键蛋白箱线图                                            |
+|                    | **微生物组 / 宏基因组**                        | OTU/ASV/物种表、`phyloseq` `.rds`/`.RData`：稀疏度与相对丰度/计数尺度识别                                                                                                                         | Top 10 菌属相对丰度堆叠图、Alpha 多样性箱线图、PCoA/NMDS                         |
+|                    | **临床生存 / 回归森林 / ML 评测**              | 生存表（Time+Event）、Cox/Logistic 汇总表（HR/OR+95% CI）、AUROC/F1/SHAP 表                                                                                                                       | Kaplan-Meier 生存曲线（含 Risk Table）、对数坐标森林图、ROC/PR 曲线、混淆矩阵    |
+| **下游汇总表适用** | **表观组 / 空间转录组 / 网络 / MD 轨迹**       | 差异峰/DMP 汇总表、CellChat/WGCNA 矩阵、分子动力学 RMSD/RMSF/Rg 曲线表                                                                                                                            | 下游统计/热图/折线图（轨道峰图交 IGV，超大网络交 Cytoscape）                     |
+| **明确不适用**     | **原始测序/质谱二进制、3D 结构、原始显微图像** | `.fastq`、`.bam`、`.vcf`、`.raw`、`.mzML`、`.pdb`、`.xtc`、`.czi`/`.nd2`                                                                                                                          | 请使用专用上游或渲染软件（PyMOL、VMD、Fiji、MS-DIAL 等）                         |
 
 ---
 
@@ -106,14 +109,18 @@
 - **macOS**：前往 [CRAN macOS](https://cran.r-project.org/bin/macosx/) 安装对应芯片的 `.pkg`。
 
 ### 2.3 安装 AI Agent 客户端（首选 DeepSeek Harness）
+
 确保已安装 **Git** 与 **Node.js 24.x**，全局安装 DeepSeek Harness：
+
 ```bash
 npm install -g @deepseek-ai/dsh pnpm
 dsh --version
 ```
 
 ### 2.4 关于视觉参考图库 `AgentFigureGallery`（上游依赖说明）
+
 本工作流的视觉选图画廊、参考包导出与个人审美记忆（`LIVING_STYLE_GUIDE.md`）基于开源项目 **[Dsadd4/AgentFigureGallery](https://github.com/Dsadd4/AgentFigureGallery)**（MIT License）。
+
 - **手动安装与完整文档**：请直接参阅上游官方仓库 👉 **[Dsadd4/AgentFigureGallery README](https://github.com/Dsadd4/AgentFigureGallery#readme)**；
 - **零硬编码自动联动**：无论你将 `AgentFigureGallery` 装在哪个盘符或目录，只要执行下方 `install.py`（或设置环境变量 `AGENT_FIGURE_GALLERY_ROOT`），`sciplot-flow-skill` 都会自动发现并对接，并支持直接拖入本地已有或离线拷贝的图库目录自动修复 `.venv`；
 - **也可以不装图库先试用**：`AgentFigureGallery` 属于可选的视觉参考增强模块。若暂未安装（或无外网环境），本技能仍可直接接收用户上传的目标期刊截图，或使用内置期刊配色模板（NPG / Science / Lancet / Okabe-Ito）正常走完体检、统计与核查出图流程。
@@ -123,6 +130,7 @@ dsh --version
 ## 三、安装 `sciplot-flow-skill` 与一键装包
 
 先克隆本仓库（或从 [Releases](https://github.com/Rongji-Sun/sciplot-flow-skill/releases) 下载 `.zip` 解压）：
+
 ```bash
 git clone https://github.com/Rongji-Sun/sciplot-flow-skill.git
 cd sciplot-flow-skill
@@ -132,12 +140,12 @@ cd sciplot-flow-skill
 
 #### 图库配置模式说明（安装步骤 2/5 可按需四选一）
 
-| 模式 | 交互选项 / CLI 参数 | 磁盘与网络要求 | 桌面快捷方式 |
-| :--- | :--- | :--- | :---: |
-| **完整图库（推荐）** | 选项 `[1]` / 默认 | 需访问 GitHub 与 Hugging Face（或国内镜像），预留 4–5 GB 空间，同步 16,341 张参考图 | 有 |
-| **简易图库（轻量体验）** | 选项 `[2]` / `--skip-full-pack` | 仅克隆框架与内置示例图，不下载 1.87 GB 大图包 | 有 |
-| **关联本地/离线目录** | 选项 `[3]` / `--gallery-dir "<路径>"` | 复用本机已有或离线拷贝的图库目录，自动校验并重建 `.venv` | 有 |
-| **暂不安装（纯工作流）** | 选项 `[4]` / `--skip-gallery` | 无需访问 GitHub，安装速度最快；绘图时可直接上传目标期刊截图作为风格参考 | 无 |
+| 模式                     | 交互选项 / CLI 参数                   | 磁盘与网络要求                                                                      | 桌面快捷方式 |
+|:------------------------ |:------------------------------------- |:----------------------------------------------------------------------------------- |:------------:|
+| **完整图库（推荐）**     | 选项 `[1]` / 默认                     | 需访问 GitHub 与 Hugging Face（或国内镜像），预留 4–5 GB 空间，同步 16,341 张参考图 | 有           |
+| **简易图库（轻量体验）** | 选项 `[2]` / `--skip-full-pack`       | 仅克隆框架与内置示例图，不下载 1.87 GB 大图包                                       | 有           |
+| **关联本地/离线目录**    | 选项 `[3]` / `--gallery-dir "<路径>"` | 复用本机已有或离线拷贝的图库目录，自动校验并重建 `.venv`                            | 有           |
+| **暂不安装（纯工作流）** | 选项 `[4]` / `--skip-gallery`         | 无需访问 GitHub，安装速度最快；绘图时可直接上传目标期刊截图作为风格参考             | 无           |
 
 提供 **方式 A（Harness 辅助安装）** 与 **方式 B（脚本一键安装）** 两种方式，任选其一即可。
 
@@ -205,7 +213,9 @@ Rscript scripts/install_r_packages.R --mirror https://mirrors.tuna.tsinghua.edu.
 </details>
 
 ### 可选增强：安装 `grill-me` 弹窗访谈插件
+
 搭配 `dsh-grill-me` 可在每个决策节点弹出交互选择卡片（未安装该插件，或在 Claude Code / Codex 中使用时，会自动退化为普通多轮文字确认，功能完全不受影响）：
+
 - **Harness 网页端**：`Settings → Plugins → Add Plugin` → 输入 `dsh-grill-me`；
 - **命令行**：`dsh plugin install dsh-grill-me`。
 
@@ -216,35 +226,44 @@ Rscript scripts/install_r_packages.R --mirror https://mirrors.tuna.tsinghua.edu.
 > **重要**：首次安装或更新完技能后，请先**重启一次 `dsh web`**，让 Harness 重新索引 `/sciplot-flow-skill`。
 
 ### Step 1：在你的课题项目目录启动 Harness 并初始化文件夹
+
 先 `cd` 进入你准备存放本次作图结果的**当前项目文件夹**，运行 `dsh web`，新建对话并发送：
+
 ```text
 /sciplot-flow-skill 请在当前目录初始化规范科研作图文件夹。
 ```
+
 - 如果只是第一次体验，无需准备任何数据，直接发送：
   ```text
   /sciplot-flow-skill 用内置 demo 在当前目录试跑一遍完整流程，带我体验零代码体检、画廊选图和独立出图。
   ```
 
 ### Step 2：按数据体量就位文件
+
 智能体会调用 `sciplot_cli.py init` 在当前目录建好 `01_raw_data/`、`02_plot_data/`、`03_figures_work/` 并弹出等待卡片（不超时）：
+
 - **常规实验表（`< 50 MB`）**：把原始表放入当前目录的 `01_raw_data/`（只读保护），或把整理好的干净表放入 `02_plot_data/`；
 - **大型单细胞/多组学数据（`.rds` / `.RData` / `.h5ad` / 导出目录）**：**不要拷贝大文件**，直接在对话里粘贴它原本所在的只读路径即可。
 
 ### Step 3：零代码数据体检与口径确认
+
 回到弹窗点“数据已就位”，智能体自动运行 `sciplot_cli.py probe` 和 `sciplot_cli.py inspect`（多文件目录先跑零内存 `scan-dir`），把体检结果整理成清晰卡片：
+
 - 常规表会列出各组样本量 `n`、全 0 列、脏字符（如 `<0.01`/未检出）、正态性结果、高相关混杂预警及推荐统计方法；
 - 组学/单细胞会列出维度、Seurat v5 `Assay5/Layers` 分层状态、差异基因/代谢物计数或反库污染预警。
-你在弹窗中勾选确认清洗口径、分组顺序、统计检验及绘图语言（Python / R）。
+  你在弹窗中勾选确认清洗口径、分组顺序、统计检验及绘图语言（Python / R）。
 
 ### Step 4：逛本地图库挑风格（支持“AI 启动”或“桌面快捷方式先选”）
+
 - **方式 1（由 AI 启动）**：智能体根据数据推荐 2～4 种标准图型，弹窗确认后自动打开 `http://127.0.0.1:8765/` 并暂停等待（SSH 远程服务器自动提示端口转发命令）；
-- **方式 2（桌面快捷方式先逛）**：日常写论文时也可随时先双击桌面的 **「打开科研图库」** 提前挑图，之后进 Harness 直接让它扫描今日已选会话（详见下方 [场景 3](#场景-3日常高频通过桌面快捷方式先选图再进-harness-一键调用)）。
+- **方式 2（桌面快捷方式先逛）**：日常写论文时也可随时先双击桌面的 **「Open SciPlot Gallery」** 提前挑图，之后进 Harness 直接让它扫描今日已选会话（详见下方 [场景 3](#场景-3日常高频通过桌面快捷方式先选图再进-harness-一键调用)）。
 
 > **⚠️ 选图关键避坑**：在浏览器画廊看中某张参考图时，**务必点击卡片上的 `Select` 按钮（紫色选中态）**——不要只点 `Like`！只有点过 `Select` 的参考图才会被导出进 `reference_bundle.json`。如切换了多种图型忘了之前的 Session ID，回到 Harness 点“我已选好”，工具会自动调用 `gallery sessions --today` 找回今天所有点过 `Select` 的会话。
 
 - **方式 3（未安装图库 / 纯离线模式）**：无需启动画廊，直接在对话框里**拖入 1–2 张目标期刊论文配图**作为排版与配色参考，或直接告知智能体跳过画廊、使用内置顶刊色板（如 Nature / Science / Lancet / Okabe-Ito 色盲友好色板）进入出图。
 
 ### Step 5：独立脚本出图、精修与审美记忆沉淀
+
 1. 智能体在当前目录的 `03_figures_work/fig_work_<时间戳>_<任务名>/` 下自动归档：若数据需清洗或从大对象提取，先写 `scripts/00_extract_plot_data.*` 导出轻量 CSV 到 `02_plot_data/`；再为每种图型各自独立编写 `01_*.py/.R`、`02_*.py/.R`，同步输出 **300 DPI PNG + 可编辑矢量/混合栅格化 PDF + 实时计算统计表 `audit/stats_*.csv` + 环境快照**。
 2. 出图后会自动执行印刷级视觉自检（字号底线、UMAP 留白与去重图例、高亮点密度、Marker 行标准化）。
 3. 你可以直接针对生成的 PNG 提出精修意见（因为绘图脚本只读轻量 CSV，改配色/字号/标注基因只需几秒重出）；最终满意后，在收尾弹窗选择 **`approve`**，将本次终稿反馈回 `AgentFigureGallery` 沉淀为你的个人审美记忆（`~/.agentfiguregallery/LIVING_STYLE_GUIDE.md`）。
@@ -256,11 +275,13 @@ Rscript scripts/install_r_packages.R --mirror https://mirrors.tuna.tsinghua.edu.
 > **使用提示**：以下指令均默认你已在**目标作图项目文件夹（当前目录）**中启动 `dsh web`；使用前请将尖括号 `<...>` 内的提示文字**替换为你的真实文件名或本机路径**。
 
 ### 场景 0：新项目第一步 —— 在当前目录一键建规范文件夹
+
 ```text
 /sciplot-flow-skill 请以当前目录作为项目根目录，先帮我初始化规范的科研作图文件夹（01_raw_data / 02_plot_data / 03_figures_work），等我放入数据后再继续。
 ```
 
 ### 场景 1：常规实验 / 临床 / 代谢组表格（数据已放入当前目录）
+
 ```text
 /sciplot-flow-skill 以当前目录作为项目根目录，原始表已放在 01_raw_data/<替换为你的数据文件名.xlsx>，请先零代码体检数据（检查缺失、全0列、异常值与统计分布），再弹窗带我去画廊挑选合适的图型风格，各自独立脚本出图并归档核查表。
 ```
@@ -286,23 +307,27 @@ write.csv(as.data.frame(Embeddings(seurat_obj, "umap")), file.path(export_dir, "
 ```
 
 随后在你的作图项目文件夹（当前目录）启动 Harness 并发起重绘：
+
 ```text
 /sciplot-flow-skill 以当前目录作为项目根目录，请先初始化规范文件夹；我的单细胞上游结果目录（只读引用，严禁拷贝大文件）位于 <替换为你的上游分析结果文件夹绝对路径>，请先用 scan-dir 扫描其中的轻量化套装或 .rds/.RData 清单，再按我在画廊选中的参考图提取目标 Marker 并绘制多面板单细胞图谱（开启混合栅格化 PDF）。
 ```
 
 ### 场景 3：日常高频 —— 通过桌面快捷方式先选图，再进 Harness 一键调用
-1. 先双击桌面的 **「打开科研图库」**，在浏览器自由浏览 16,341 张参考图，对心仪风格点击 **`Select`**（支持跨图型多选，无需记住 Session ID）；
+
+1. 先双击桌面的 **「Open SciPlot Gallery」**，在浏览器自由浏览 16,341 张参考图，对心仪风格点击 **`Select`**（支持跨图型多选，无需记住 Session ID）；
 2. 切到你的课题项目目录启动 `dsh web`，直接发送：
+
 ```text
 /sciplot-flow-skill 以当前目录作为项目根目录，我刚才已经通过桌面快捷方式在本地图库里选好参考图（点过 Select）了，请先用 gallery sessions --today 扫描我今天选中的参考图会话，并结合我放在 01_raw_data/<替换为你的数据文件名.xlsx> 的数据（或外部只读路径 <替换为外部路径>）直接按选中风格独立脚本出图。
 ```
 
 ### 场景 4：未安装 `AgentFigureGallery` —— 喂参考截图或内置顶刊风格直出
+
 *(适合跳过图库或纯内网环境：可同时把 1–2 张目标期刊论文截图拖入对话框)*
+
 ```text
 /sciplot-flow-skill 以当前目录作为项目根目录，原始表在 01_raw_data/<替换为你的数据文件名.xlsx>。本机未安装 AgentFigureGallery，请跳过本地画廊步骤，先完成零代码数据体检与需求对齐，再参考我上传的截图风格（或直接使用 Nature/NPG 期刊配色与排版规范）独立脚本出图并归档核查表。
 ```
-
 
 ---
 
@@ -321,6 +346,7 @@ python scripts/sciplot_cli.py shortcut                                       # �
 ```
 
 自动生成的科研核查目录树（位于当前项目目录下）：
+
 ```text
 ./ (当前项目根目录)
 ├── 01_raw_data/                          # 常规原始表（只读，绝不覆写；>50MB 组学对象原地只读引用不拷贝）
@@ -338,16 +364,16 @@ python scripts/sciplot_cli.py shortcut                                       # �
 
 ## 七、高频避坑 FAQ
 
-| 常见问题 | 原因与一行解决方式 |
-| :--- | :--- |
+| 常见问题                                                                 | 原因与一行解决方式                                                                                                                                                                                                             |
+|:------------------------------------------------------------------------ |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **没有安装 `AgentFigureGallery`（或未连接外网），这个 Skill 还能用吗？** | 完全可以。`AgentFigureGallery` 仅提供本地画廊与一键 `Select` 参考图联动；未安装时，直接在对话中拖入 1–2 张目标期刊论文配图作为参考，或指定内置期刊色板（NPG / Science / Lancet / Okabe-Ito）即可完整跑通统计分析与发表级出图。 |
-| **为什么安装完成后桌面没有出现「打开科研图库」快捷方式？** | 该快捷方式仅在成功安装完整版、简易版或关联了有效本地图库目录（且未加 `--no-shortcut`）时生成。若选择了跳过图库，或因网络受限导致图库克隆自动跳过，则不会生成图标；待网络就绪后重跑 `python install.py` 即可补建。 |
-| **`conda create -n sciplot` 报 `ReadTimeoutError`** | 开启系统代理同时 `.condarc` 配了清华源，清华镜像会限流海外代理节点。解决：绕过清华源直接执行 `conda create -n sciplot python=3.11 -c conda-forge --override-channels -y`，或安装时加 `--use-venv` 改用原生虚拟环境。 |
-| **不想新建 `sciplot`，想复用已有 Conda 环境** | 先跳过建环境运行 `python install.py --skip-gallery --skip-plot-env -y`，再编辑 `~/.sciplot-flow-skill/config.json` 写入 `{"conda_env": "<替换为你的已有环境名>"}`，跑 `sciplot_cli.py doctor` 变绿即可。 |
-| **装完在 Harness 里搜不到 `/sciplot-flow-skill`** | 新安装的 Skill 需要重启客户端才能刷新斜杠索引。彻底关掉并重新启动一次 `dsh web` 即可。 |
-| **浏览器选完参考图，导出参考包却提示空** | 在图库页面只点了 `Like` 没点 **`Select`**。切回浏览器点亮目标图卡片的 `Select` 按钮后再点继续。 |
-| **Linux 远程服务器打不开 `http://127.0.0.1:8765/`** | 在本地电脑终端建立 SSH 端口转发：`ssh -L 8765:127.0.0.1:8765 <用户名>@<服务器IP>`，然后用本地浏览器打开即可。 |
-| **Linux 画中文表头出现方块（豆腐块）** | 系统缺少 CJK 字体。Ubuntu/Debian 执行 `sudo apt install -y fonts-noto-cjk` 并清空 `~/.cache/matplotlib`，或直接映射为英文发表标签。 |
+| **为什么安装完成后桌面没有出现「Open SciPlot Gallery」快捷方式？**       | 该快捷方式仅在成功安装完整版、简易版或关联了有效本地图库目录（且未加 `--no-shortcut`）时生成。若选择了跳过图库，或因网络受限导致图库克隆自动跳过，则不会生成图标；待网络就绪后重跑 `python install.py` 即可补建。              |
+| **`conda create -n sciplot` 报 `ReadTimeoutError`**                      | 开启系统代理同时 `.condarc` 配了清华源，清华镜像会限流海外代理节点。解决：绕过清华源直接执行 `conda create -n sciplot python=3.11 -c conda-forge --override-channels -y`，或安装时加 `--use-venv` 改用原生虚拟环境。           |
+| **不想新建 `sciplot`，想复用已有 Conda 环境**                            | 先跳过建环境运行 `python install.py --skip-gallery --skip-plot-env -y`，再编辑 `~/.sciplot-flow-skill/config.json` 写入 `{"conda_env": "<替换为你的已有环境名>"}`，跑 `sciplot_cli.py doctor` 变绿即可。                       |
+| **装完在 Harness 里搜不到 `/sciplot-flow-skill`**                        | 新安装的 Skill 需要重启客户端才能刷新斜杠索引。彻底关掉并重新启动一次 `dsh web` 即可。                                                                                                                                         |
+| **浏览器选完参考图，导出参考包却提示空**                                 | 在图库页面只点了 `Like` 没点 **`Select`**。切回浏览器点亮目标图卡片的 `Select` 按钮后再点继续。                                                                                                                                |
+| **Linux 远程服务器打不开 `http://127.0.0.1:8765/`**                      | 在本地电脑终端建立 SSH 端口转发：`ssh -L 8765:127.0.0.1:8765 <用户名>@<服务器IP>`，然后用本地浏览器打开即可。                                                                                                                  |
+| **Linux 画中文表头出现方块（豆腐块）**                                   | 系统缺少 CJK 字体。Ubuntu/Debian 执行 `sudo apt install -y fonts-noto-cjk` 并清空 `~/.cache/matplotlib`，或直接映射为英文发表标签。                                                                                            |
 
 ---
 
