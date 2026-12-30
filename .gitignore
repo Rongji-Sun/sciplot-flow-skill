@@ -1,0 +1,11 @@
+﻿__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+.Rhistory
+.RData
+yida_sci_plot_demo/
+01_raw_data/
+02_plot_data/
+03_figures_work/

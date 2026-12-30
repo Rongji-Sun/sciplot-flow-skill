@@ -1,0 +1,13 @@
+# Core scientific plotting, statistics & multi-omics Python dependencies
+pandas>=2.0.0
+numpy>=1.24.0
+openpyxl>=3.1.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+scipy>=1.11.0
+statsmodels>=0.14.0
+statannotations>=0.6.0
+scikit-learn>=1.3.0
+adjustText>=1.0.0
+Pillow>=10.0.0
+h5py>=3.10.0
